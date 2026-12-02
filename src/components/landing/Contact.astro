@@ -1,0 +1,61 @@
+---
+import Container from "@/components/ui/Container.astro";
+import { contact } from "@/constants";
+import ContactPill from "./ContactPill.astro";
+---
+
+<section id="contacto" class="bg-mist-deep py-16 sm:py-20 lg:py-24">
+  <Container size="panel">
+    <div
+      class="rounded-panel bg-white px-5 py-14 shadow-card sm:px-10 lg:rounded-frame lg:px-16 lg:py-20 xl:px-24"
+      data-reveal
+    >
+      <h2
+        class="text-center font-display text-heading font-semibold tracking-tight text-accent"
+      >
+        {contact.heading}
+      </h2>
+
+      <div class="mx-auto mt-12 max-w-270 space-y-6 lg:mt-16 lg:space-y-7">
+        <div
+          class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-20"
+        >
+          <p class="font-display text-lg font-medium text-ink lg:text-2xl">
+            {contact.phoneLabel}
+          </p>
+
+          <div
+            class="grid w-full min-w-0 max-w-250 gap-4 sm:flex-1 sm:grid-cols-2"
+          >
+            <ContactPill
+              href={contact.whatsapp.url}
+              label={contact.whatsapp.label}
+              icon="whatsapp"
+              external
+            />
+            <ContactPill
+              href={contact.telegram.url}
+              label={contact.telegram.label}
+              icon="telegram"
+              external
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-25">
+          <p class="font-display text-lg font-medium text-ink lg:text-2xl">
+            {contact.emailLabel}
+          </p>
+
+          <ContactPill
+            href={contact.email.url}
+            label={contact.email.label}
+            icon="mail"
+            variant="soft"
+            class="w-full"
+          />
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

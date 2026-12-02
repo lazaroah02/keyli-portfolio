@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+
+import Icon from "@/components/ui/Icon.astro";
+import type { Project } from "@/constants";
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<article
+  class="grid items-center gap-8 lg:grid-cols-2 lg:items-start lg:gap-17"
+  data-reveal
+  style={`--reveal-delay: ${Math.min(index, 3) * 60}ms`}
+>
+  <div
+    class="group relative overflow-hidden rounded-card bg-white shadow-card ring-1 ring-ink/5"
+  >
+    <div class="aspect-[660/380] overflow-hidden">
+      <Image
+        src={project.image}
+        alt={project.imageAlt}
+        widths={[640, 960, 1320]}
+        sizes="(min-width: 1024px) 660px, 100vw"
+        class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+
+  <div class="min-w-0">
+    <h3
+      class="font-display text-2xl font-semibold leading-tight tracking-tight text-ink lg:text-3xl"
+    >
+      {project.title}
+      {
+        project.tag && (
+          <span class="mt-2 block text-sm font-medium leading-snug tracking-normal text-ink-soft/70 sm:ml-2 sm:mt-0 sm:inline-block sm:align-middle">
+            <span class="hidden sm:inline" aria-hidden="true">
+              |{" "}
+            </span>
+            {project.tag}
+          </span>
+        )
+      }
+    </h3>
+
+    <div class="mt-5 space-y-5">
+      {
+        project.paragraphs.map((paragraph) => (
+          <p class="text-sm leading-relaxed text-ink-soft">
+            {paragraph}
+          </p>
+        ))
+      }
+    </div>
+
+    {
+      project.link && (
+        <a
+          href={project.link.url}
+          target="_blank"
+          rel="noreferrer"
+          class="group/link mt-3 inline-flex min-h-11 items-center gap-1.5 font-display text-base font-semibold text-accent transition-colors hover:text-accent-deep"
+        >
+          <span class="underline decoration-accent/30 decoration-1 underline-offset-4 transition-colors group-hover/link:decoration-accent">
+            {project.link.label}
+          </span>
+          <Icon
+            name="arrow-up-right"
+            class="size-4 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+          />
+        </a>
+      )
+    }
+  </div>
+</article>

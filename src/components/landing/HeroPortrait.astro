@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+
+import { hero } from "@/constants";
+---
+
+<div class="relative mx-auto aspect-[674/731] w-full max-w-168">
+  <!-- Tarjeta trasera -->
+  <div
+    class="absolute left-[17.75%] top-0 z-0 w-[82.25%] rounded-panel bg-white p-[1.2%] shadow-portrait sm:rounded-frame lg:rounded-frame-lg"
+  >
+    <div
+      class="relative aspect-[519/595] overflow-hidden rounded-card bg-accent sm:rounded-panel lg:rounded-frame"
+    >
+      <div class="portrait-wash absolute inset-0"></div>
+      <span
+        class="absolute -bottom-10 -left-6 font-display text-9xl font-bold leading-none text-white/5"
+        aria-hidden="true">K</span
+      >
+    </div>
+  </div>
+
+  <!-- Tarjeta frontal -->
+  <div
+    class="absolute left-0 top-[13.6%] z-10 w-[82.25%] rounded-panel bg-white p-[1.2%] shadow-portrait sm:rounded-frame lg:rounded-frame-lg"
+  >
+    <div
+      class="aspect-[519/595] overflow-hidden rounded-card sm:rounded-panel lg:rounded-frame"
+    >
+      <Image
+        src={hero.portrait.src}
+        alt={hero.portrait.alt}
+        widths={[400, 560, 808]}
+        sizes="(min-width: 1024px) 533px, 78vw"
+        class="h-full w-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</div>

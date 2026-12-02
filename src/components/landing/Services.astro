@@ -1,0 +1,25 @@
+---
+import Container from "@/components/ui/Container.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { sections, services } from "@/constants";
+import ServiceCard from "./ServiceCard.astro";
+---
+
+<section
+  id="servicios"
+  class="services-wash relative overflow-hidden py-24 lg:py-32"
+>
+  <Container size="panel">
+    <div data-reveal>
+      <SectionHeading
+        accent={sections.services.accent}
+        direction="left"
+        align="center"
+      />
+    </div>
+
+    <div class="mt-16 grid gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-8">
+      {services.map((service, index) => <ServiceCard service={service} index={index} />)}
+    </div>
+  </Container>
+</section>

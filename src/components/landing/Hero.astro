@@ -1,0 +1,77 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/ui/Container.astro";
+import { hero } from "@/constants";
+import HeroPortrait from "./HeroPortrait.astro";
+---
+
+<section
+  id="inicio"
+  class="hero-wash relative overflow-hidden pb-24 pt-10 sm:pt-14 lg:pb-32 lg:pt-20"
+>
+  <Container class="relative">
+    <div
+      class="grid items-center gap-16 lg:grid-cols-2 lg:gap-10 xl:pl-24 2xl:pl-36"
+    >
+      <div data-reveal style="--reveal-delay: 140ms" class="block lg:hidden">
+        <HeroPortrait />
+      </div>
+
+      <div class="relative z-10">
+        <h1
+          id="hero-title"
+          class="max-w-[12ch] font-display text-hero font-semibold tracking-tight text-ink"
+          data-reveal
+        >
+          {hero.titleLead} <span class="text-accent">{hero.titleAccent}</span>
+        </h1>
+
+        <p
+          class="mt-7 flex flex-wrap items-center gap-x-2 font-display text-subtitle font-medium text-ink-soft lg:mt-9"
+          data-reveal
+          style="--reveal-delay: 80ms"
+        >
+          <span
+            class="relative inline-block bg-accent py-[0.64em] pl-[0.08em] pr-[0.35em] text-white before:absolute before:right-full before:top-0 before:h-full before:w-screen before:bg-accent before:content-['']"
+          >
+            {hero.subtitleLead}
+          </span>
+          <span>{hero.subtitleRest}</span>
+        </p>
+
+        <p
+          class="mt-9 max-w-160 text-sm leading-relaxed text-ink-soft lg:mt-12"
+          data-reveal
+          style="--reveal-delay: 160ms"
+        >
+          {hero.description}
+        </p>
+
+        <div
+          class="mt-10 flex flex-col gap-4 sm:flex-row lg:mt-14"
+          data-reveal
+          style="--reveal-delay: 240ms"
+        >
+          <Button
+            href={hero.secondaryCta.href}
+            label={hero.secondaryCta.label}
+            variant="outline"
+            size="lg"
+            class="w-full sm:w-auto lg:min-w-48"
+          />
+          <Button
+            href={hero.primaryCta.href}
+            label={hero.primaryCta.label}
+            variant="primary"
+            size="lg"
+            class="w-full sm:w-auto lg:min-w-48"
+          />
+        </div>
+      </div>
+
+      <div data-reveal style="--reveal-delay: 140ms" class="hidden lg:block">
+        <HeroPortrait />
+      </div>
+    </div>
+  </Container>
+</section>

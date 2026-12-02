@@ -1,0 +1,81 @@
+---
+import Container from "@/components/ui/Container.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { contact, navItems, site } from "@/constants";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-white/70">
+  <Container class="flex flex-col gap-8 py-12 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <a
+        href="#inicio"
+        class="inline-flex min-h-11 items-center font-display text-2xl font-semibold tracking-tight text-white transition-colors hover:text-blush"
+      >
+        {site.name}
+      </a>
+      <p class="mt-2 text-sm">{site.role}</p>
+    </div>
+
+    <nav aria-label="Navegación del pie de página">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="-mx-2 flex min-h-11 items-center px-2 text-sm transition-colors hover:text-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label="Contacto">
+      <ul class="flex flex-row gap-8 md:flex-col md:gap-1 sm:items-end">
+        <li>
+          <a
+            href={contact.email.url}
+            class="inline-flex min-h-11 items-center gap-2 text-sm transition-colors hover:text-white"
+          >
+            <Icon name="mail" class="size-4" />
+            {contact.email.label}
+          </a>
+        </li>
+        <li>
+          <a
+            href={contact.whatsapp.url}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex min-h-11 items-center gap-2 text-sm transition-colors hover:text-white"
+          >
+            <Icon name="whatsapp" class="size-4" />
+            {contact.whatsapp.label}
+          </a>
+        </li>
+        <li>
+          <a
+            href={contact.telegram.url}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex min-h-11 items-center gap-2 text-sm transition-colors hover:text-white"
+          >
+            <Icon name="telegram" class="size-4" />
+            {contact.telegram.label}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </Container>
+
+  <div class="border-t border-white/10">
+    <Container class="flex flex-col gap-2 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.name}. Todos los derechos reservados.</p>
+      <p>Diseñado y desarrollado con dedicación.</p>
+    </Container>
+  </div>
+</footer>
