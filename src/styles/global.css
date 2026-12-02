@@ -128,6 +128,13 @@
     transition: width 250ms ease;
   }
 
+  @media(max-width:1022px){
+    .nav-link::after {
+      left:30px;
+      bottom: 5px
+    }
+  }
+
   .nav-link:hover,
   .nav-link.is-active {
     color: var(--color-accent);
