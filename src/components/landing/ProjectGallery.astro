@@ -1,0 +1,273 @@
+---
+import { Image } from "astro:assets";
+
+import Icon from "@/components/ui/Icon.astro";
+import type { ProjectImage } from "@/constants";
+
+interface Props {
+  id: string;
+  title: string;
+  images: ProjectImage[];
+}
+
+const { id, title, images } = Astro.props;
+
+const trackId = `${id}-galeria`;
+const hasMultipleImages = images.length > 1;
+---
+
+<div class="min-w-0" data-gallery>
+  <div
+    class="group relative overflow-hidden rounded-card bg-white shadow-card ring-1 ring-ink/5"
+  >
+    <div
+      id={trackId}
+      class="gallery-track flex aspect-[660/380] snap-x snap-mandatory overflow-x-auto scroll-smooth bg-mist/40"
+      data-gallery-track
+      tabindex="0"
+      role="group"
+      aria-roledescription="carrusel"
+      aria-label={`Galería de imágenes de ${title}`}
+    >
+      {
+        images.map((image, index) => (
+          <button
+            type="button"
+            class="relative h-full w-full shrink-0 grow-0 basis-full cursor-zoom-in snap-center overflow-hidden border-0 bg-transparent p-0 focus-visible:outline-offset-[-4px]"
+            data-gallery-item
+            data-full-src={image.src.src}
+            data-alt={image.alt}
+            aria-label={`Ampliar imagen ${index + 1} de ${images.length} de ${title}`}
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              widths={[640, 960, 1320]}
+              sizes="(min-width: 1024px) 660px, 100vw"
+              class:list={[
+                "h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]",
+                image.fit === "contain" ? "object-contain" : "object-cover",
+              ]}
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      hasMultipleImages && (
+        <div class="flex items-center justify-center gap-1 border-t border-ink/5 bg-white px-4 py-2.5 sm:py-3">
+          {images.map((_, index) => (
+            <button
+              type="button"
+              class="gallery-dot-button inline-flex size-8 items-center justify-center rounded-full"
+              data-gallery-dot
+              data-index={index}
+              aria-label={`Ir a la imagen ${index + 1} de ${images.length}`}
+              aria-controls={trackId}
+              aria-current={index === 0 ? "true" : undefined}
+            >
+              <span class="gallery-dot block size-2 rounded-full bg-ink/20 transition-all duration-300" />
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <dialog
+    class="gallery-dialog"
+    data-gallery-dialog
+    aria-label={`Imagen ampliada de ${title}`}
+  >
+    <button
+      type="button"
+      class="gallery-dialog-close fixed right-4 top-4 z-10 inline-flex size-12 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-black/55 sm:right-6 sm:top-6"
+      data-gallery-close
+      aria-label="Cerrar imagen ampliada"
+    >
+      <Icon name="close" class="size-5" />
+    </button>
+
+    <img
+      class="gallery-dialog-image"
+      data-gallery-dialog-image
+      alt=""
+      decoding="async"
+    />
+  </dialog>
+</div>
+
+<script>
+  const setupGallery = (gallery: HTMLElement) => {
+    const track = gallery.querySelector<HTMLElement>("[data-gallery-track]");
+    const items = Array.from(
+      gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-item]"),
+    );
+    const dots = Array.from(
+      gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-dot]"),
+    );
+    const dialog = gallery.querySelector<HTMLDialogElement>(
+      "[data-gallery-dialog]",
+    );
+    const dialogImage = gallery.querySelector<HTMLImageElement>(
+      "[data-gallery-dialog-image]",
+    );
+    const closeButton = gallery.querySelector<HTMLButtonElement>(
+      "[data-gallery-close]",
+    );
+
+    if (!track || items.length === 0) return;
+
+    let frameRequested = false;
+
+    const setActiveDot = (index: number) => {
+      dots.forEach((dot, dotIndex) => {
+        if (dotIndex === index) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const syncActiveDot = () => {
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      setActiveDot(Math.min(Math.max(index, 0), items.length - 1));
+      frameRequested = false;
+    };
+
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (frameRequested) return;
+
+        frameRequested = true;
+        window.requestAnimationFrame(syncActiveDot);
+      },
+      { passive: true },
+    );
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        setActiveDot(index);
+        track.scrollTo({
+          left: track.clientWidth * index,
+          behavior: "smooth",
+        });
+      });
+    });
+
+    const closeDialog = () => {
+      dialog?.close();
+      document.documentElement.classList.remove("gallery-is-open");
+    };
+
+    items.forEach((item) => {
+      item.addEventListener("click", () => {
+        if (!dialog || !dialogImage) return;
+
+        dialogImage.src = item.dataset.fullSrc ?? "";
+        dialogImage.alt = item.dataset.alt ?? "";
+
+        if (dialog.open) return;
+
+        dialog.showModal();
+        document.documentElement.classList.add("gallery-is-open");
+      });
+    });
+
+    closeButton?.addEventListener("click", closeDialog);
+    dialogImage?.addEventListener("click", closeDialog);
+
+    dialog?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDialog();
+      }
+    });
+
+    dialog?.addEventListener("click", (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+
+    dialog?.addEventListener("close", () => {
+      document.documentElement.classList.remove("gallery-is-open");
+
+      // Libera la imagen ampliada para que el navegador pueda descartarla.
+      if (dialogImage) dialogImage.removeAttribute("src");
+    });
+  };
+
+  document
+    .querySelectorAll<HTMLElement>("[data-gallery]")
+    .forEach(setupGallery);
+</script>
+
+<style>
+  .gallery-track {
+    scrollbar-width: none;
+  }
+
+  .gallery-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-dot-button[aria-current="true"] .gallery-dot {
+    width: 1.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+  }
+
+  .gallery-dot-button:hover .gallery-dot {
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent) 60%,
+      transparent
+    );
+  }
+
+  .gallery-dialog {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .gallery-dialog[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .gallery-dialog::backdrop {
+    background-color: rgb(20 20 20 / 0.9);
+    backdrop-filter: blur(6px);
+  }
+
+  .gallery-dialog-image {
+    max-width: min(96vw, 90rem);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    cursor: zoom-out;
+    border-radius: 0.75rem;
+    box-shadow: 0 30px 90px -30px rgb(0 0 0 / 0.7);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-track {
+      scroll-behavior: auto;
+    }
+
+    .gallery-dot,
+    .gallery-track img {
+      transition: none;
+    }
+  }
+</style>

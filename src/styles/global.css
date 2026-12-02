@@ -50,6 +50,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html.gallery-is-open {
+    overflow: hidden;
+  }
+
   body {
     background-color: var(--color-shell);
     color: var(--color-ink);

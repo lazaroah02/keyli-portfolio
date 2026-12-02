@@ -1,8 +1,8 @@
 ---
-import { Image } from "astro:assets";
-
 import Icon from "@/components/ui/Icon.astro";
 import type { Project } from "@/constants";
+
+import ProjectGallery from "./ProjectGallery.astro";
 
 interface Props {
   project: Project;
@@ -17,21 +17,11 @@ const { project, index } = Astro.props;
   data-reveal
   style={`--reveal-delay: ${Math.min(index, 3) * 60}ms`}
 >
-  <div
-    class="group relative overflow-hidden rounded-card bg-white shadow-card ring-1 ring-ink/5"
-  >
-    <div class="aspect-[660/380] overflow-hidden">
-      <Image
-        src={project.image}
-        alt={project.imageAlt}
-        widths={[640, 960, 1320]}
-        sizes="(min-width: 1024px) 660px, 100vw"
-        class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-  </div>
+  <ProjectGallery
+    id={project.id}
+    title={project.title}
+    images={project.images}
+  />
 
   <div class="min-w-0">
     <h3
