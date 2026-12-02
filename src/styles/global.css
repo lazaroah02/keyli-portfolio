@@ -178,6 +178,19 @@
   );
 }
 
+/*
+ * Deja visible solo el relleno (el "marco" blanco) del elemento, ocultando su
+ * contenido. Se usa para dibujar el borde de la tarjeta trasera por encima de
+ * la foto: el interior se recorta con una máscara y el padding hace de marco.
+ */
+@utility portrait-frame {
+  background-color: white;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
 @utility portrait-wash {
   background-image:
     radial-gradient(
